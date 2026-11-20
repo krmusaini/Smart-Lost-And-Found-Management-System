@@ -126,8 +126,8 @@ async function triggerMatching(req, res, next) {
        SELECT @match_count AS matches_created;`
     );
 
-    const selectOutput = Array.isArray(result) ? result[result.length - 1] : result;
-    const matchesCreated = selectOutput[0]?.matches_created || selectOutput?.matches_created || 0;
+    const selectOutput = Array.isArray(result) ? result.find(r => Array.isArray(r) && r[0]?.matches_created !== undefined) : null;
+    const matchesCreated = selectOutput ? selectOutput[0].matches_created : (result[result.length - 1]?.[0]?.matches_created || 0);
 
     return res.json({
       success: true,

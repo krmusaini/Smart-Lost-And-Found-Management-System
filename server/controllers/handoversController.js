@@ -25,8 +25,8 @@ async function recordHandover(req, res, next) {
       ]
     );
 
-    const selectOutput = Array.isArray(result) ? result[result.length - 1] : result;
-    const newHandoverId = selectOutput[0]?.handover_id || selectOutput?.handover_id;
+    const selectOutput = Array.isArray(result) ? result.find(r => Array.isArray(r) && r[0]?.handover_id !== undefined) : null;
+    const newHandoverId = selectOutput ? selectOutput[0].handover_id : (result[result.length - 1]?.[0]?.handover_id || null);
 
     return res.status(201).json({
       success: true,

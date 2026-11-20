@@ -31,8 +31,8 @@ async function createItem(req, res, next) {
     );
 
     // Retrieve output parameter
-    const selectOutput = Array.isArray(result) ? result[result.length - 1] : result;
-    const newItemId = selectOutput[0]?.item_id || selectOutput?.item_id;
+    const selectOutput = Array.isArray(result) ? result.find(r => Array.isArray(r) && r[0]?.item_id !== undefined) : null;
+    const newItemId = selectOutput ? selectOutput[0].item_id : (result[result.length - 1]?.[0]?.item_id || null);
 
     // Run matching procedure in background to discover potential matches
     pool.query('CALL GenerateItemMatches(@match_count);').catch(err => {

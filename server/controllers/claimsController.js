@@ -20,8 +20,8 @@ async function submitClaim(req, res, next) {
       [parseInt(item_id, 10), claimantId, claim_message.trim()]
     );
 
-    const selectOutput = Array.isArray(result) ? result[result.length - 1] : result;
-    const newClaimId = selectOutput[0]?.claim_id || selectOutput?.claim_id;
+    const selectOutput = Array.isArray(result) ? result.find(r => Array.isArray(r) && r[0]?.claim_id !== undefined) : null;
+    const newClaimId = selectOutput ? selectOutput[0].claim_id : (result[result.length - 1]?.[0]?.claim_id || null);
 
     return res.status(201).json({
       success: true,
