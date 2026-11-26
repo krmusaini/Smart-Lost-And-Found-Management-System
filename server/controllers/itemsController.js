@@ -94,7 +94,7 @@ async function getItems(req, res, next) {
       params.push(status);
     } else if (!status) {
       // By default show active open or claim_pending listings
-      conditions.push('i.status IN ("OPEN", "CLAIM_PENDING")');
+      conditions.push("i.status IN ('OPEN', 'CLAIM_PENDING')");
     }
 
     if (date_from) {
@@ -293,7 +293,7 @@ async function closeItem(req, res, next) {
       return res.status(400).json({ success: false, message: 'Item is already claimed and verified.' });
     }
 
-    await pool.query('UPDATE Items SET status = "CLOSED" WHERE item_id = ?', [itemId]);
+    await pool.query("UPDATE Items SET status = 'CLOSED' WHERE item_id = ?", [itemId]);
     return res.json({ success: true, message: 'Item report has been closed.' });
   } catch (error) {
     next(error);

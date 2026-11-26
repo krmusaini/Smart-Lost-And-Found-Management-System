@@ -14,6 +14,10 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
+// Trust the first proxy hop (required for Render/Heroku/etc. so that
+// secure cookies and req.ip work correctly behind a TLS-terminating LB)
+app.set('trust proxy', 1);
+
 // Ensure uploads folder exists
 const uploadsDir = path.resolve(__dirname, '../uploads');
 if (!fs.existsSync(uploadsDir)) {
@@ -34,7 +38,7 @@ app.use(
     cookie: {
       httpOnly: true,
       secure: isProduction,
-      sameSite: 'lax',
+      sameSite: isProduction ? 'none' : 'lax',
       maxAge: 1000 * 60 * 60 * 24 // 24 hours
     }
   })

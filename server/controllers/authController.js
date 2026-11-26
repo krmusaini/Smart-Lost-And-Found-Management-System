@@ -35,7 +35,7 @@ async function register(req, res, next) {
     const passwordHash = await bcrypt.hash(password, salt);
 
     const [result] = await pool.query(
-      'INSERT INTO Users (name, email, password_hash, role) VALUES (?, ?, ?, "STUDENT")',
+      'INSERT INTO Users (name, email, password_hash, role) VALUES (?, ?, ?, \'STUDENT\')',
       [trimmedName, trimmedEmail, passwordHash]
     );
 

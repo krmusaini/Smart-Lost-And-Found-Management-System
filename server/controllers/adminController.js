@@ -165,7 +165,7 @@ async function updateUserRole(req, res, next) {
 
     // Prevent removing admin privileges from the last admin
     if (role === 'STUDENT') {
-      const [[{ admin_count }]] = await pool.query('SELECT COUNT(*) AS admin_count FROM Users WHERE role = "ADMIN"');
+      const [[{ admin_count }]] = await pool.query("SELECT COUNT(*) AS admin_count FROM Users WHERE role = 'ADMIN'");
       if (admin_count <= 1) {
         return res.status(400).json({ success: false, message: 'Cannot demote the last remaining administrator.' });
       }
