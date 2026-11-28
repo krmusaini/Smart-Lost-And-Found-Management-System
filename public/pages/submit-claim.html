@@ -8,20 +8,17 @@
   <link rel="stylesheet" href="/css/forms.css">
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
-<body>
-
-  <!-- Navigation -->
+<body>  <!-- Navigation — rendered dynamically by main.js based on session role -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="/index.html" class="nav-brand">
-        <div class="brand-icon">ðŸŽ“</div>
-        <span>Campus Lost & Found</span>
+        <div class="brand-icon">??</div>
+        <span>Campus Lost &amp; Found</span>
       </a>
-      <ul class="nav-menu">
-        <li><a href="/student-dashboard.html" class="nav-link">Dashboard</a></li>
-        <li><a href="/pages/browse-items.html" class="nav-link">Browse Items</a></li>
-        <li><a href="/pages/my-claims.html" class="nav-link">My Claims</a></li>
-      </ul>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu"></ul>
       <div id="nav-auth-section" class="nav-auth"></div>
     </div>
   </nav>
